@@ -1,6 +1,6 @@
 import { clerkMiddleware, createRouteMatcher , createMiddleware } from "@clerk/nextjs/server";
 import arcjet , {shield } from '@arcjet/next';
-import {NextResponse} from 'next/response'
+import {NextResponse} from 'next/server'
 const isProtectedRoute = createRouteMatcher([
   "/admin(.*)",
   "/saved-cars(.*)",
