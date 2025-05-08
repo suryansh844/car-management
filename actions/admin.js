@@ -222,7 +222,7 @@ export async function getDashboardData() {
       .map((td) => td.carId);
     console.log(completedTestDriveCarIds);
     const soldCarsAfterTestDrive = cars.filter(
-      (car) => car.status === "SOLD" && completedTestDriveCarIds.include(car.id)
+      (car) => car.status === "SOLD" && completedTestDriveCarIds?.include(car.id)
     ).length;
 
     const conversionRate =

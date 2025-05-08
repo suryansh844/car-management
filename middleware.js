@@ -1,5 +1,5 @@
-import { clerkMiddleware, createRouteMatcher , createMiddleware } from "@clerk/nextjs/server";
-import arcjet , {shield } from '@arcjet/next';
+import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import arcjet , {shield , detectBot, createMiddleware} from '@arcjet/next';
 import {NextResponse} from 'next/server'
 const isProtectedRoute = createRouteMatcher([
   "/admin(.*)",
