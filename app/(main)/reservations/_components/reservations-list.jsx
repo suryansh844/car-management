@@ -62,6 +62,28 @@ export default function ReservationsList({initialData}) {
                 />)}
             </div>
         </div>
+        
+        {
+            pastBookings.length > 0 && (
+                <div>
+                    <h2 className = 'text-2xl font-bold mb-4'>
+                        Past Test Drives
+                    </h2>
+                    <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
+                        { 
+                            pastBookings.map(booking => (
+                                <TestDriveCard 
+                                    key = {booking.id}
+                                    booking = {booking}
+                                    showActions = {false}
+                                    isPast
+                                />
+                            ))
+                        }
+                    </div>
+                </div>
+            )
+        }
     </div>
   )
 }
