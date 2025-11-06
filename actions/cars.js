@@ -224,7 +224,7 @@ export async function getCars(search = "") {
     });
     
     const serializeCars = cars.map(serializeCarData);
-
+    console.log(serializeCars);
     return {
       success: true,
       data: serializeCars,
