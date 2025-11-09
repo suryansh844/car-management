@@ -7,7 +7,7 @@ import { db } from "@/lib/prisma";
 import { createClient } from "@/lib/supabase";
 import { cookies } from "next/headers";
 import { serializeCarData } from "@/lib/helper";
-
+import { GoogleGenAI } from "@google/genai";
 async function filetoBase64(file) {
   const bytes = await file.arrayBuffer();
   const buffer = Buffer.from(bytes);
@@ -18,8 +18,8 @@ export async function processCarImageWithAI(file) {
     if (!process.env.GEMINI_API_KEY) {
       throw new Error("Gemini API key is not configured");
     }
-    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const genAI = new GoogleGenAI(process.env.GEMINI_API_KEY);
+    // const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
     const base64Image = await filetoBase64(file);
 
@@ -62,9 +62,15 @@ export async function processCarImageWithAI(file) {
       Only respond with the JSON object, nothing else.
     `;
 
-    const result = await model.generateContent([imagePart, prompt]);
-    const response = result.response;
-    const text = response.text();
+    // const result = await model.generateContent([imagePart, prompt]);
+    const result = await genAI.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents : [imagePart, prompt]
+    })
+    // const response = result.text;
+    
+    const text =result.text;
+    
     const cleanedText = text.replace(/```(?:json)?\n?/g, "").trim();
 
     try {
@@ -111,6 +117,7 @@ export async function processCarImageWithAI(file) {
 }
 
 export async function addCar({ carData, images }) {
+ 
   try {
     const { userId } = await auth();
     if (!userId) throw new Error("Unauthorized");
@@ -185,7 +192,7 @@ export async function addCar({ carData, images }) {
         images: imageUrls,
       },
     });
-
+    console.log(car)
     revalidatePath("/admin/cars");
 
     return {

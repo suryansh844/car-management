@@ -17,10 +17,10 @@ export default function ReservationsList({initialData}) {
     const handleCancelBooking  = async (bookingId) => {
         await cancelBookingFn(bookingId);
     }
-    const upcomingBookings = initialData.filter(data => ['PENDING', 'CONFIRMED'].includes(data.bookingStatus));
-    const pastBookings = initialData.filter(data => ['COMPLETED', 'NO_SHOW' , "CANCELLED"].includes(data.bookingStatus));
+    const upcomingBookings = initialData?.filter(data => ['PENDING', 'CONFIRMED'].includes(data.bookingStatus));
+    const pastBookings = initialData?.filter(data => ['COMPLETED', 'NO_SHOW' , "CANCELLED"].includes(data.bookingStatus));
 
-    if(initialData?.data.length === 0) {
+    if(initialData?.data?.length === 0) {
         return (
             <div className = 'min-h-[400px] flex flex-col items-center justify-center text-center p-8 border rounded-lg bg-gray-50'>
                 <div className = 'bg-gray-100 p-4 rounded-full mb-4'>
@@ -47,7 +47,7 @@ export default function ReservationsList({initialData}) {
                 Upcoming Test Drives
             </h2>
 
-            {upcomingBookings.length  === 0} ? 
+            {upcomingBookings.length  === 0 ? 
             <p className = 'text-gray-500 italic'>
                 No upcoming test drives 
             </p>
@@ -61,6 +61,7 @@ export default function ReservationsList({initialData}) {
                     showActions 
                 />)}
             </div>
+}
         </div>
         
         {

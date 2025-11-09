@@ -21,7 +21,7 @@ export default function RootLayout({ children }) {
           <Toaster richColors position="top-center"/>
           <footer className="bg-blue-50 py-12 ">
             <div className="container mx-auto p-4 text-center text-gray-600">
-              Made by Ujjwal Tarika
+              Made by Suryansh Sharma 
             </div>
           </footer>
         </body>

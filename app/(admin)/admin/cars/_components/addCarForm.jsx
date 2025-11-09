@@ -141,6 +141,7 @@ export default function AddCarForm() {
     if(processImageError) {
       toast.error(processImageError.message || "Failed to upload car");
     }
+    
   }, [processImageError])
 
   useEffect(() => {
@@ -236,10 +237,16 @@ export default function AddCarForm() {
   useEffect(() => {
     if (addCarResult?.success) {
       toast.success("Car added successfully");
+      console.log(addCarResult.data);
       router.push("/admin/cars");
     }
   }, [addCarResult, addCarLoading]);
 
+  useEffect(() => {
+    if(error) {
+      toast.error(error.message || "Failed to upload car");
+    } 
+  },[error])
   const onSubmit = async (data) => {
     if (uploadedImages.length === 0) {
       setImageError("Please upload at lease one image");
